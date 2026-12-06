@@ -1,40 +1,53 @@
-# Levelbound English
+![PoV Levelbound English](https://cdn.hexium.gg/upload/3519/images/55b2edab79c86fe037b2b0dd.png)
 
-Small client fix for PoV Levelbound: its level display next to the Path of Valheiman panel uses hard-coded Portuguese labels, and this plugin replaces them with English ones.
+# PoV Levelbound English
 
-## Features
+> **Unofficial sub mod** by Valheim_Senfdeckel. It is not part of Path of Valheiman and is not made, supported or endorsed by treextr or by the authors of the other mods it works with.
 
-- PoV Levelbound 1.1.4 writes "Nível: " and "Nível de ofício: " in its level display, regardless of the game language, and has no setting for it.
-- A transpiler on `UpdateLevelDisplay` replaces exactly these two strings. Levelbound itself is not modified.
-- The new labels default to the English terms used by Path of Valheiman ("Level: " and "Craft level: ") and can be changed in the config.
-- Does nothing if PoV Levelbound is not loaded; logs a warning if its code looks different.
+Small client fix for **PoV Levelbound** by Dorn: its level display next to the Path of Valheiman panel shows hard-coded Portuguese labels in every game language. This mod replaces them with English ones.
 
-## Requirements
+## What it does
 
-- Valheim with BepInEx.
-- PoV Levelbound 1.1.4 by Dorn (soft dependency, patched at runtime).
-
-Unofficial fix, not affiliated with or endorsed by the author of PoV Levelbound (Dorn). It ships no code or graphics of that mod and hooks into it at runtime.
+- PoV Levelbound writes "Nível: " and "Nível de ofício: " in its level display and has no setting for it.
+- A transpiler on `UpdateLevelDisplay` replaces exactly these two texts. PoV Levelbound itself is not changed.
+- The new labels default to Path of Valheiman's own English terms ("Level: " and "Craft level: ") and can be changed in the config.
+- Does nothing if PoV Levelbound is not loaded; writes a warning if its code looks different.
 
 ## Installation
 
-Put the DLL into `BepInEx/plugins/Levelbound_English/`.
+Install with a mod manager (for example Gale), or put the DLL into `BepInEx/plugins/Valheim_Senfdeckel-PoV_Levelbound_English/`.
 
-Client only. Not needed on the server.
+**Client only.** Not needed on the server.
 
 ## Configuration
 
-`BepInEx/config/senfdeckel.levelboundenglish.cfg` (descriptions in the file are in German):
+`BepInEx/config/senfdeckel.levelboundenglish.cfg` (the descriptions in the file are in German for now):
 
-| Section | Setting | Default | Meaning |
-|---|---|---|---|
-| Labels | Level | "Level: " | Label before the character level |
-| Labels | Craft level | "Craft level: " | Label before the craft level |
+| Section | Setting | Default |
+|---|---|---|
+| Labels | Level | `Level: ` |
+| Labels | Craft level | `Craft level: ` |
+
+## Compatibility
+
+- Made for PoV Levelbound 1.1.4 and played with it. PoV Levelbound 1.2.0 still has the same Portuguese labels and the same method (checked in its DLL, not yet in game).
+
+## Credits
+
+- [PoV Levelbound](https://valheim.hexium.gg/mods/Dorn/PoVLevelbound) by Dorn and [Path of Valheiman](https://valheim.hexium.gg/mods/treextr/PathOfValheiman) by treextr. This is an **unofficial fix**, not affiliated with or endorsed by either author. It ships none of their code and hooks into PoV Levelbound at runtime.
+- Icon rendered with the author's own tools.
+
+## Download
+
+Releases are on Hexium: https://valheim.hexium.gg/mods/Valheim_Senfdeckel/PoV_Levelbound_English
 
 ## Building
 
-C# 5, compiled with `csc` from .NET Framework 4 via `Build-LevelboundEnglish.ps1`. The script expects a local Valheim dedicated server with BepInEx next to the Tools folder; adjust the paths to build elsewhere.
+C# 5, compiled with `csc` from .NET Framework 4 by the `Build-*.ps1` script in this repository. The script expects a
+local Valheim dedicated server with BepInEx (and Path of Valheiman where needed) in a `server` folder next to the
+`Tools` folder this project came from; adjust the paths to build elsewhere. Offline tests, where present, are in `test/`.
 
 ## License
 
-All rights reserved. The source is published for reading and reference; no permission is granted to copy, modify or redistribute it.
+All rights reserved. The source is published for reading and reference; no permission is granted to copy, modify or
+redistribute it. See `LICENSE`.
